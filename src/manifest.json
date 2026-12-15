@@ -3,8 +3,8 @@
   "name": "__MSG_appName__",
   "description": "__MSG_appDesc__",
   "default_locale": "en",
-  "version": "1.0.3",
-  "version_name": "1.0.3",
+  "version": "1.0.4",
+  "version_name": "1.0.4",
   "icons": {
     "16": "src/assets/images/icon16.png",
     "32": "src/assets/images/icon32.png",
@@ -23,20 +23,25 @@
   "minimum_chrome_version": "103",
   "content_scripts": [
     {
-      "matches": [
-        "https://farcaster.xyz/*"
-      ],
+      "matches": ["https://farcaster.xyz/*"],
       "all_frames": true,
       "run_at": "document_start",
       "js": ["src/client/content.ts"]
+    },
+    {
+      "matches": ["https://farcaster.xyz/*"],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": ["src/client/fetch-patch.ts"]
     }
   ],
-  "web_accessible_resources": [{
-    "resources": [
-        "src/client/inject.js"
-    ],
-    "matches": [ "https://farcaster.xyz/*"]
-  }],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/client/inject.js"],
+      "matches": ["https://farcaster.xyz/*"]
+    }
+  ],
   "permissions": ["storage", "notifications", "tabs", "activeTab", "scripting"],
   "background": {
     "service_worker": "/src/service-worker.ts",

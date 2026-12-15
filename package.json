@@ -6,11 +6,12 @@
   "type": "module",
   "scripts": {
     "compile-inject": "bun build src/client/inject.ts --minify --target=browser --format iife --outdir src/client/",
+    "compile-fetch-patch": "bun build src/client/fetch-patch.ts --minify --target=browser --format iife --outdir src/client/",
     "content": "bun build src/client/content.ts --minify --target=browser --format iife --outdir src/client/",
+    "build": "bun run compile-inject && bun run compile-fetch-patch && bun run content && vite build && bun run post-build",
     "dev": "vite",
     "post-build": "bun run ./scripts/post-build.ts",
     "release": "bun run ./scripts/version-release.ts",
-    "build": "bun run compile-inject && bun run content && vite build && bun run post-build",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "pretty": "prettier --write .",

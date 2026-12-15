@@ -2,7 +2,7 @@
 
 This extension allows you to sign in to farcaster.xyz without having to use a mobile device and instead use your browser wallet.
 
-When you sign to login you must sign with your custody account( the account that owns your farcaster account) in order to be able to generate an auth token and sign in.
+When you sign to login you must sign with your custody account (the account that owns your farcaster account) in order to be able to generate an auth token and sign in.
 
 Download from Chrome-Store:
 
